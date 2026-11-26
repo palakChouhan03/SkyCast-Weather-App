@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkyCast: real-time weather, hourly and 5-day forecasts, and air quality for any city." />
+  <meta name="theme-color" content="#2f80ed" />
+  <title>SkyCast · Weather Dashboard</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="preconnect" href="https://api.openweathermap.org" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-weather="clear" data-time="day">
+  <a href="#app" class="skip-link">Skip to weather</a>
+
+  <div id="offlineBanner" class="banner banner--offline" role="status" hidden>
+    You're offline. Showing the last saved data.
+  </div>
+  <div id="demoBanner" class="banner banner--demo" role="status" hidden>
+    Demo mode: showing sample data. Add your OpenWeatherMap API key in <code>js/config.js</code> for live weather.
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="36" height="36" />
+      <span>SkyCast</span>
+    </div>
+
+    <form id="searchForm" class="search" role="search" autocomplete="off">
+      <span class="search__icon" aria-hidden="true">🔍</span>
+      <input
+        id="cityInput"
+        class="search__input"
+        type="search"
+        placeholder="Search city…  (press / )"
+        aria-label="Search for a city"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="suggestions"
+      />
+      <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+      <button type="button" id="locationBtn" class="icon-btn" aria-label="Use my current location" title="Use my location">📍</button>
+    </form>
+
+    <div class="controls">
+      <div class="segmented" role="group" aria-label="Temperature unit">
+        <button type="button" data-unit="metric" aria-pressed="true">°C</button>
+        <button type="button" data-unit="imperial" aria-pressed="false">°F</button>
+      </div>
+      <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <nav id="recent" class="recent" aria-label="Recent searches"></nav>
+
+  <section id="errorState" class="card error-state" hidden>
+    <p class="error-state__emoji" aria-hidden="true">⛈️</p>
+    <h2>Couldn't load the weather</h2>
+    <p id="errorMessage" class="muted"></p>
+    <button type="button" id="retryBtn" class="btn">Try again</button>
+  </section>
+
+  <main id="app" class="dashboard is-loading" aria-live="polite" aria-busy="true">
+    <section class="card hero" aria-label="Current weather">
+      <div class="hero__top">
+        <div>
+          <h1 id="locationName" class="hero__city">Loading…</h1>
+          <p id="locationMeta" class="hero__meta"></p>
+          <p id="localTime" class="hero__time"></p>
+        </div>
+        <img id="currentIcon" class="hero__icon" alt="" width="140" height="140" />
+      </div>
+      <div class="hero__main">
+        <p id="currentTemp" class="hero__temp">--°</p>
+        <div class="hero__summary">
+          <p id="currentDesc" class="hero__desc"></p>
+          <p id="currentFeels" class="hero__feels"></p>
+          <p id="currentRange" class="hero__range"></p>
+        </div>
+      </div>
+      <p id="updatedAt" class="hero__updated"></p>
+    </section>
+
+    <section class="card hourly" aria-labelledby="hourlyTitle">
+      <h2 id="hourlyTitle" class="card__title">Next 24 hours</h2>
+      <div id="hourlyChart" class="hourly__chart" tabindex="0"></div>
+    </section>
+
+    <section class="card daily" aria-labelledby="dailyTitle">
+      <h2 id="dailyTitle" class="card__title">5-day forecast</h2>
+      <ul id="dailyList" class="daily__list"></ul>
+    </section>
+
+    <section class="card highlights" aria-labelledby="highlightsTitle">
+      <h2 id="highlightsTitle" class="card__title">Today's highlights</h2>
+      <div id="highlights" class="highlights__grid"></div>
+    </section>
+
+    <section class="card aqi" aria-labelledby="aqiTitle">
+      <h2 id="aqiTitle" class="card__title">Air quality</h2>
+      <div id="airQuality"></div>
+    </section>
+
+    <section class="card sun" aria-labelledby="sunTitle">
+      <h2 id="sunTitle" class="card__title">Sun &amp; daylight</h2>
+      <div id="sunPath"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+  <footer class="footer">
+    Built with HTML, CSS &amp; vanilla JavaScript · Data by
+    <a href="https://openweathermap.org" target="_blank" rel="noopener">OpenWeatherMap</a>
+  </footer>
+
+  <!-- Opened by double-click (file://)? Browsers block ES modules there,
+       so load the bundled build instead. On a server, the modules are used. -->
+  <script>
+    if (location.protocol === "file:") {
+      const bundle = document.createElement("script");
+      bundle.src = "dist/skycast.bundle.js";
+      document.body.appendChild(bundle);
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
